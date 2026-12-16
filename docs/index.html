@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computa: Organize My Base</title>
+<meta name="description" content="A Project Zomboid Build 42 mod: storage zones for your base, sorting by progress bar or by walking, and a computer that fetches items by name.">
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1f2328; --muted: #5a626b; --card: #ffffff; --line: #dcd8cf;
+  --accent: #8a3b12; --code-bg: #f1eee6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17191c; --fg: #e8e6e1; --muted: #a2a9b0; --card: #1f2226; --line: #33383d;
+    --accent: #e8955c; --code-bg: #262a2e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17191c; --fg: #e8e6e1; --muted: #a2a9b0; --card: #1f2226; --line: #33383d;
+  --accent: #e8955c; --code-bg: #262a2e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 52rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; }
+h2 { font-size: 1.3rem; margin: 2.5rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+p, li { max-width: 46rem; }
+.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.5rem; }
+a { color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 1rem 0 0; font-size: .95rem; }
+code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; font-size: .92em; }
+pre { background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
+pre code { background: none; padding: 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; background: var(--card); }
+th, td { text-align: left; padding: .5rem .7rem; border: 1px solid var(--line); vertical-align: top; }
+th { background: var(--code-bg); }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: 1rem 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.card p { margin: 0; color: var(--muted); }
+footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Computa: Organize My Base</h1>
+  <p class="lead">A Project Zomboid Build 42 mod that keeps your base tidy: named storage zones, sorting by progress bar or by walking, and a computer that fetches items by name.</p>
+  <nav>
+    <a href="#what">What it does</a>
+    <a href="#install">Install</a>
+    <a href="#compat">Compatibility</a>
+    <a href="#config">Configuration</a>
+    <a href="#zones">Zones file</a>
+    <a href="#admin">Admin commands</a>
+    <a href="#logging">Logging</a>
+    <a href="#supplies">Base supplies</a>
+    <a href="#faq">FAQ</a>
+    <a href="config-reference.md">Config reference</a>
+  </nav>
+</header>
+
+<h2 id="what">What it does</h2>
+<div class="grid">
+  <div class="card"><h3>Zones</h3><p>Put containers into named zones by item type, category or preset. Zones appear A to Z in the container menus; the zones panel keeps their priority order.</p></div>
+  <div class="card"><h3>Sort</h3><p><strong>Sort this box</strong>, <strong>Sort items here</strong> and <strong>Organize base</strong> move loose and misplaced items to the right zone.</p></div>
+  <div class="card"><h3>Timed or walk</h3><p>The server chooses: a progress bar while the server moves the items, or your character carries them in trips.</p></div>
+  <div class="card"><h3>Base supplies</h3><p>Mark zones as supply zones, then gather what a recipe is missing from the crafting or building window, and return the rest.</p></div>
+  <div class="card"><h3>The computer</h3><p>Search what the base holds and fetch items to an outbox from anywhere in the base.</p></div>
+</div>
+<p>Inside a safehouse you belong to, right-click the ground or a container and open <strong>Safehouse &gt; Storage</strong>, or the <strong>Zone</strong> submenu on a container. <strong>Put in zone</strong> lists the zones A to Z by name; a full zone sends items on to the zone marked catch-all. Journals, spice racks, worn and favourited items and bags with contents are never moved.</p>
+
+<h2 id="supplies">Base supplies</h2>
+<p>Tick <strong>Base supplies</strong> on a zone to make it a supply zone. In a safehouse you belong to, the crafting and building windows then show <strong>Gather from base supplies</strong>, which fills a progress bar and brings what the recipe is missing into your inventory, and <strong>Return to base supplies</strong>, which puts leftovers back in their zone or where they came from.</p>
+<ul>
+  <li>The server decides: only supply zones, never kept containers, the outbox, appliances or bins, never worn, favourited or loaded-bag items.</li>
+  <li>One gather is capped by <code>supply.maxItems</code> and <code>supply.maxWeight</code>; <code>supply.enabled</code> switches it off.</li>
+  <li>Repair windows are not covered: repairing in B42 is a context-menu action.</li>
+</ul>
+
+<h2 id="install">Install</h2>
+<ol>
+  <li>Subscribe on the Steam Workshop, or copy <code>Contents/mods/Computa</code> into the game's <code>mods</code> folder.</li>
+  <li>Multiplayer: add <code>Computa</code> to <code>Mods=</code> and the Workshop item to <code>WorkshopItems=</code> in the server ini.</li>
+  <li>Single player: enable the mod for the save, then right-click inside a building and choose <strong>Make this building my base</strong>.</li>
+</ol>
+
+<h2 id="compat">Compatibility</h2>
+<ul>
+  <li>Build <strong>42.22</strong> or newer; no other mod is required.</li>
+  <li>Multiplayer uses safehouses; single player uses a building you mark as your base.</li>
+  <li>The shipped rules know vanilla items. For another mod's items, pin them to a preset or add presets in the override file, see the <a href="example-override.json">worked example</a>.</li>
+</ul>
+
+<h2 id="config">Configuration</h2>
+<p>Two layers of JSON: the defaults shipped inside the mod, and the server's <code>computa_config.json</code> in <code>Zomboid/Lua</code>, merged key by key with the override winning. A missing or broken override never stops sorting: the problem is logged with file, path and rule, and the defaults are used.</p>
+<pre><code>{
+  "version": 1,
+  "sortMode": "walk",
+  "limits": { "maxZones": 60 },
+  "itemsPin": { "MyGunMod.RepairPack": "armory_parts" }
+}</code></pre>
+<p>Sandbox page <strong>Computa</strong>: Enabled, sort speed (items per second, minimum and maximum seconds), computer fetch times, debug log. An empty file <code>computa_off</code> in <code>Zomboid/Lua</code> switches sorting off without a restart.</p>
+<p>Every key, its type, limits and default: <a href="config-reference.md">configuration reference</a>.</p>
+
+<h2 id="zones">The zones file</h2>
+<p><code>computa_zones.json</code> holds every safehouse's zones, pretty-printed with sorted keys so hand edits and diffs stay readable. The order of a safehouse's <code>zones</code> list is the sort priority.</p>
+<pre><code>{
+  "format": "computa-zones",
+  "version": 1,
+  "houses": {
+    "1000,2000,40,30": {
+      "zones": [
+        { "id": "z1", "name": "Ammo: 9x19mm", "preset": "armory_ammo",
+          "items": ["Base.Bullets9mm"], "containers": ["1002,2003,0,1"] }
+      ],
+      "outbox": "1009,2005,0,1"
+    }
+  }
+}</code></pre>
+<p>A file with an error is refused with its line and column in the log; the last good state stays in use and the file is never overwritten.</p>
+
+<h2 id="admin">Admin commands</h2>
+<p>Write <code>computa_cmd.json</code> in <code>Zomboid/Lua</code>; the result appears in <code>computa_report.json</code>.</p>
+<div class="table-wrap"><table>
+<tr><th>Action</th><th>What it does</th></tr>
+<tr><td><code>zonesedit</code></td><td>Applies edits in the shape the in-game menu sends, or lists every safehouse when no <code>house</code> is given.</td></tr>
+<tr><td><code>dump</code></td><td>Writes a safehouse's containers and layout into the report.</td></tr>
+<tr><td><code>reload</code></td><td>Reloads the zones file; refused while a sort or fetch is running.</td></tr>
+</table></div>
+
+<h2 id="logging">Logging</h2>
+<p>Every problem leaves one server log line starting <code>[Computa]</code> with what failed, where, and what happens instead. Areas: <code>boot</code>, <code>config</code>, <code>zones</code>, <code>edit</code>, <code>sort</code>, <code>fetch</code>, <code>walk</code>, <code>admin</code>, <code>migrate</code>. Lines carry usernames and coordinates only.</p>
+<pre><code>[Computa] sort: start by alice in 1000,2000,40,30: scope box:1002,2003,0,1, mode timed, 12 items to move
+[Computa] sort: end by alice in 1000,2000,40,30: moved 11, failed 0, stayed 1, catch-all 2, missing containers: none</code></pre>
+
+<h2 id="faq">FAQ</h2>
+<p><strong>Why did my item go to the catch-all?</strong> The zone it belongs to is full, so the sort sent it to the catch-all zone. Free some room, add a container to that zone, or move it up in priority.</p>
+<p><strong>Why are zones in a different order in the menu and the panel?</strong> On purpose: menus list zones A to Z by name, the panel shows the priority order used for sorting.</p>
+<p><strong>The zones are read-only.</strong> The zones file has an error; read the <code>[Computa] ERROR zones:</code> line, fix the file and reload.</p>
+
+<footer>
+  <p>Computa 1.0.0, MIT licence. This page is the same content as the README, shortened.</p>
+</footer>
+</main>
+</body>
+</html>

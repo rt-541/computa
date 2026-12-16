@@ -1,0 +1,4 @@
+name=Computa: Organize My Base
+id=Computa
+description=Organize My Base. Inside your safehouse, right-click a container to put it in a storage zone (name it, pick a preset or choose items and categories), see free space per zone, and use Sort storage to have loose and misplaced items moved to the right zone while a progress bar fills, or walked there by your character, as the server decides. Zones live in a JSON file the server admin can edit and reload; the shipped defaults can be overridden with a second JSON file. The Computer fetches items by name from anywhere in the base. Needed on the server and on every client. Journals, spice racks, worn and favourited items and bags with contents are never moved.
+versionMin=42.22

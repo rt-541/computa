@@ -1,0 +1,19 @@
+{
+	"Sandbox_Computa": "Computa: Organize My Base",
+	"Sandbox_Computa_Enabled": "Enabled",
+	"Sandbox_Computa_Enabled_tooltip": "Turns the whole mod on or off. Off: no zones menu, no sorting, no computer fetching.",
+	"Sandbox_Computa_SortItemsPerSecond": "Sort: items per second",
+	"Sandbox_Computa_SortItemsPerSecond_tooltip": "How many items a Sort storage run moves per real second. The progress bar length follows from this.",
+	"Sandbox_Computa_SortMinSeconds": "Sort: minimum seconds",
+	"Sandbox_Computa_SortMinSeconds_tooltip": "Shortest a sort run takes, however few items it moves.",
+	"Sandbox_Computa_SortMaxSeconds": "Sort: maximum seconds",
+	"Sandbox_Computa_SortMaxSeconds_tooltip": "Longest a sort run takes; larger runs are sped up to fit.",
+	"Sandbox_Computa_ComputerItemSeconds": "Computer: seconds per item",
+	"Sandbox_Computa_ComputerItemSeconds_tooltip": "Seconds the Computer spends per item fetched.",
+	"Sandbox_Computa_ComputerSquareSeconds": "Computer: seconds per square",
+	"Sandbox_Computa_ComputerSquareSeconds_tooltip": "Seconds the Computer adds for each square between the computer and the container.",
+	"Sandbox_Computa_ComputerMinSeconds": "Computer: minimum seconds",
+	"Sandbox_Computa_ComputerMinSeconds_tooltip": "Shortest a Computer fetch takes.",
+	"Sandbox_Computa_DebugLog": "Debug log",
+	"Sandbox_Computa_DebugLog_tooltip": "Writes extra [Computa] debug lines to the server log. Leave off unless asked."
+}

@@ -1,0 +1,10 @@
+version=1
+title=Computa: Organize My Base
+description=Organize your base's storage. Needed on the server and on every client; the server downloads it for you.
+description=
+description=- Storage zones: inside your safehouse, right-click a container to put it in a zone, open the zones panel to see free space per zone, and use Sort storage to have loose and misplaced items moved to the right zone.
+description=- Zones are listed A to Z in the container menus; their order in the panel is the priority used for sorting.
+description=- Walk or timed sorting is a server setting. Zones live in a JSON file the admin can edit; the shipped defaults can be overridden with a second JSON file.
+description=- Base supplies: mark a zone as base supplies, and the crafting and building windows get a Gather button that fetches the selected recipe's missing materials (never tools) from it, anywhere in your safehouse.
+tags=Build 42;Multiplayer;Misc
+visibility=public

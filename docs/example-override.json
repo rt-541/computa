@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "sortMode": "walk",
+  "limits": { "maxZones": 60 },
+  "presetsAdd": [
+    {
+      "id": "mygun_rifles",
+      "name": "Weapons: MyGunMod rifles",
+      "group": "Weapons & ammo",
+      "menuName": "MyGunMod rifles",
+      "parent": "armory_guns",
+      "items": ["MyGunMod.HuntingRifle", "MyGunMod.CarbineA1"]
+    },
+    {
+      "id": "mygun_pistols",
+      "name": "Weapons: MyGunMod pistols",
+      "group": "Weapons & ammo",
+      "menuName": "MyGunMod pistols",
+      "parent": "armory_guns",
+      "items": ["MyGunMod.Revolver357"]
+    },
+    {
+      "id": "mygun_ammo_556",
+      "name": "Ammo: 5.56mm",
+      "group": "Weapons & ammo",
+      "menuName": "5.56mm",
+      "parent": "armory_ammo",
+      "items": ["MyGunMod.Bullets556", "MyGunMod.Mag556"]
+    },
+    {
+      "id": "mygun_ammo_357",
+      "name": "Ammo: .357",
+      "group": "Weapons & ammo",
+      "menuName": ".357",
+      "parent": "armory_ammo",
+      "items": ["MyGunMod.Bullets357"]
+    }
+  ],
+  "classifyFirst": [
+    { "preset": "mygun_ammo_556", "when": { "types": ["MyGunMod.Bullets556", "MyGunMod.Mag556"] } },
+    { "preset": "mygun_ammo_357", "when": { "types": ["MyGunMod.Bullets357"] } },
+    { "preset": "mygun_pistols", "when": { "types": ["MyGunMod.Revolver357"] } },
+    { "preset": "mygun_rifles", "when": { "typePrefix": "MyGunMod.", "flags": { "gun": true, "twoHand": true } } }
+  ],
+  "itemsPin": {
+    "MyGunMod.CleaningKit": "armory_parts",
+    "MyGunMod.RepairPack": "armory_parts"
+  },
+  "newSafehouseZones": [
+    { "name": "Food", "preset": "perishables" },
+    { "name": "Tools", "preset": "skill_General_tools" }
+  ]
+}
